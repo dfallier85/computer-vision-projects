@@ -1,0 +1,118 @@
+[
+  {
+    "id": "tab1",
+    "type": "tab",
+    "label": "ABB MQTT Control",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "broker1",
+    "type": "mqtt-broker",
+    "name": "Local MQTT Broker",
+    "broker": "192.168.4.1",
+    "port": "1883",
+    "clientid": "",
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": ""
+  },
+  {
+    "id": "btn1",
+    "type": "inject",
+    "z": "tab1",
+    "name": "Wave",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "payload": "wave",
+    "payloadType": "str",
+    "x": 140,
+    "y": 100,
+    "wires": [
+      [
+        "out1"
+      ]
+    ]
+  },
+  {
+    "id": "btn2",
+    "type": "inject",
+    "z": "tab1",
+    "name": "Home",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "payload": "home",
+    "payloadType": "str",
+    "x": 140,
+    "y": 160,
+    "wires": [
+      [
+        "out1"
+      ]
+    ]
+  },
+  {
+    "id": "out1",
+    "type": "mqtt out",
+    "z": "tab1",
+    "name": "ABB CMD",
+    "topic": "robot/abb/cmd",
+    "qos": "",
+    "retain": "",
+    "broker": "broker1",
+    "x": 360,
+    "y": 130,
+    "wires": []
+  },
+  {
+    "id": "in1",
+    "type": "mqtt in",
+    "z": "tab1",
+    "name": "ABB RESP",
+    "topic": "robot/abb/response",
+    "qos": "0",
+    "datatype": "auto",
+    "broker": "broker1",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "x": 150,
+    "y": 240,
+    "wires": [
+      [
+        "dbg1"
+      ]
+    ]
+  },
+  {
+    "id": "dbg1",
+    "type": "debug",
+    "z": "tab1",
+    "name": "Robot Response",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 390,
+    "y": 240,
+    "wires": []
+  }
+]
